@@ -1,38 +1,195 @@
+/* client/src/App.css */
+
+/* 1. Global Reset & Fonts */
+body {
+  background-color: #f0f2f5; /* Light grey background */
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
 .App {
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+/* 2. The Main White Card */
+.dashboard-container {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 1100px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Soft shadow */
+  padding: 40px;
+  text-align: left;
+}
+
+h2 {
+  color: #1a1a1a;
+  font-weight: 700;
+  margin-bottom: 30px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h3 {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 10px;
+  font-weight: 600;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 3. Input Section (Split Layout) */
+.input-section {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. Textarea & File Input Styling */
+.custom-textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e1e4e8;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.custom-textarea:focus {
+  border-color: #007bff; /* Blue focus border */
+  outline: none;
+}
+
+.file-input-wrapper {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  text-align: center;
+  background-color: #fafafa;
+  cursor: pointer;
+}
+
+.file-input-wrapper:hover {
+  background-color: #f0f8ff;
+  border-color: #007bff;
+}
+
+/* 5. The Main Button */
+.analyze-btn {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.analyze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.analyze-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 6. Results Section */
+.results-section {
+  display: flex;
+  gap: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #eee;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chart-box {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  position: relative;
 }
 
-.App-link {
-  color: #61dafb;
+.score-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centers the text exactly */
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #333;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+.keywords-box {
+  flex: 2;
+  background-color: #fff5f5; /* Light red bg */
+  border: 1px solid #ffebeb;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.keywords-title {
+  color: #c53030;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.keyword-chip {
+  background-color: white;
+  border: 1px solid #fc8181;
+  color: #c53030;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.success-message {
+  color: #2f855a;
+  font-weight: 600;
+  background-color: #f0fff4;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .input-section, .results-section {
+    flex-direction: column;
   }
 }
