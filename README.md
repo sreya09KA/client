@@ -13,7 +13,7 @@ This is a full-stack, AI-driven application designed to streamline the hiring pr
   * **Web Interface:** User-friendly interface for uploading resumes, inputting job descriptions, and viewing structured results.
 
 
-### ⚙️ Installation & Setup
+### Installation & Setup
 
 Follow these steps to get a copy of the project running on your local machine.
 
@@ -64,14 +64,14 @@ Follow these steps to get a copy of the project running on your local machine.
 
 The frontend should now be running on `http://localhost:3000`.
 
-### 🚀 Usage
+### Usage
 
 1.  **Upload:** Navigate to the main page and upload one or more resumes (PDF/DOCX).
 2.  **Input:** Paste the specific job description text into the designated field.
 3.  **Analyze:** Click the "Analyze & Rank" button.
 4.  **Review:** The application will display a table showing each resume, its JDM score (e.g., 85%), extracted key skills, and a final recommendation.
 
-### 📧 Contact
+### Contact
 
 If you have any questions, feedback, or need collaboration, feel free to reach out\!
 
